@@ -12,7 +12,7 @@ For feedback and support email ----
 
 # Using the UI
 
-![metaballsui](https://user-images.githubusercontent.com/40238752/41408882-32295808-6fcc-11e8-89d6-9e6818428063.PNG)
+![metaballsui](https://user-images.githubusercontent.com/40238752/41426551-e21494ba-6ffb-11e8-8feb-d53f76d1c0ab.PNG)
 
 The UI for the **MetaballController** is split into 3 sections
 * **Source** - Choose between Child Metaballs (selects all **Metaball** which are children of the **MetaballController**) and Referencing a **ParticleSystem**.
