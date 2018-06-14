@@ -30,7 +30,10 @@ For feedback and support email ----
 
 Changes to values in the apply section only take effect once the apply button has been pressed.
 * **Maximum Balls** -- Sets the Maximum number of metaballs taken into account. Try and keep this value as close to your maximum value as possible as it will effect performance.
-* **Max Output Verts** -- Sets the maximum size of the produced Mesh's vertex buffer. If You see 'holes' in the output mesh, you probably need to increase this value. \\\HOLES EXAMPLE IMAGE\\\
+* **Max Output Verts** -- Sets the maximum size of the produced Mesh's vertex buffer. If You see 'holes' in the output mesh, you probably need to increase this value. 
+
+![](https://user-images.githubusercontent.com/40238752/41437950-c19a15a8-701d-11e8-8a75-35c385a5a69e.PNG) 
+![](https://user-images.githubusercontent.com/40238752/41437951-c39917e6-701d-11e8-8127-3aaae3132341.PNG)
 * **Max Output Indices** -- Sets the maximum size of the produce Mesh's index buffer. This should probably be around 3 times the size of **Max Output Verts**, though you can get away with less if the metaballs are densely packed.
 * **Grid Hash Table Buckets** -- The algorithm uses a spatial hash Buffer to store any Voxels that might be part of the output mesh. This determines the number of buckets in that buffer. This values should be around an order of magnitude (x10) larger than the maximum number of metaballs. However for particularly detailed meshes (small cell size) it may need to be increased.
 * **Grid Hash Table Elements Per Bucket** -- Used for handling collision in the spatial hash buffer. You Probably won't need to alter this value.
