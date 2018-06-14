@@ -14,6 +14,8 @@ For feedback and support email ----
 
 ![metaballsui](https://user-images.githubusercontent.com/40238752/41426551-e21494ba-6ffb-11e8-8feb-d53f76d1c0ab.PNG)
 
+### Basic
+
 * **IsoValue** -- This option alters the isoValue of the generated mesh. You can think of it as the 'blobbiness' value. A smaller value produces a more rigid surface where the individual Metaballs can be made out. Larger values lead to a surface where the balls will appear to 'stretch' to coalesce with each other.
 
 * **Cell Size** -- This option determines the Cell Size used for the generated mesh. The balls are split up into cells, and the **marching cubes algorithm** is applied to each cell. Smaller cells produce more detailed meshes, with corresponding increased in GPU usage. A good starting cellSize is to set (x,y,z) each to 1/3 of the average ball radius.
@@ -22,5 +24,15 @@ For feedback and support email ----
 
 * **Regen Schedule** -- This option determines how often the Mesh is regenerated. Select _'Every Frame'_ if the metaball source data changes every frame. Choose _'Every Frame If Fixed Update'_ if the metaballs are transformed by physics or only updated in **FixedUpdate()** callbacks. 
 
+* **Material** -- Sets the Material applied to the produced mesh.
+
+### Advanced
+
+Changes to values in the apply section only take effect once the apply button has been pressed.
+* **Maximum Balls** -- Sets the Maximum number of metaballs taken into account. Try and keep this value as close to your maximum value as possible as it will effect performance.
+* **Max Output Verts** -- Sets the maximum size of the produced Mesh's vertex buffer. If You see 'holes' in the output mesh, you probably need to increase this value. \\\HOLES EXAMPLE IMAGE\\\
+* **Grid Hash Table Buckets** -- The algorithm uses a spatial hash Buffer to store any Voxels that might be part of the output mesh. This determines the number of buckets in that buffer. This values should be around an order of magnitude (x10) larger than the maximum number of metaballs. However for particularly detailed meshes (small cell size) it may need to be increased.
+* **Grid Hash Table Elements Per Bucket** -- Used for handling collision in the spatial hash buffer. You Probably won't need to alter this value.
+* **Ball Hash Table Buckets** -- Similar to **Grid Hash Table Buckets** but for storing balls that may contribute to an area of the output mesh. This should be at least as large as Grid Hash Table Buckets, larger if many balls are close together.
 
 
