@@ -12,4 +12,4 @@ For feedback and support email ----
 
 # Using the UI
 
-[[wiki/images/MetaballsUI.png]]
+![](wiki/images/MetaballsUI.png)
