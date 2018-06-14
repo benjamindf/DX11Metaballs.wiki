@@ -12,4 +12,4 @@ For feedback and support email ----
 
 # Using the UI
 
-![](/images/MetaballsUI.png)
+[[blob/master/images/MetaballsUI.png]]
