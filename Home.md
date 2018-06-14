@@ -36,3 +36,9 @@ Changes to values in the apply section only take effect once the apply button ha
 * **Ball Hash Table Buckets** -- Similar to **Grid Hash Table Buckets** but for storing balls that may contribute to an area of the output mesh. This should be at least as large as Grid Hash Table Buckets, larger if many balls are close together.
 
 
+# How does this work anyway?
+DX11Metaballs uses a modified version of the Parrallel Marching Blocks algorithm, which itself is a form of the Marching Cubes algorithm suited for GPUs.
+The algorithm splits 3D space into an infinite Grid of 3D 'buckets', which are just cubes lined up next to each other.
+We take all the buckets with at least one overlapping metaball, and remove any that don't overlap the output surface (isosurface in Marching cubes parlance).
+The remaining cuboid buckets are split into cells (3x7x7 per bucket) which we apply Marching Cubes to. This produces two ComputeBuffers for unity, one containing the mesh attributes (Position and Normals), and another buffer with indexes into the first.
+But to actually use these ComputeBuffers we need to give them to a unity Mesh as verts, normals and indices. Doing this via unitys built in process is too slow so we use the included DLL (NativeCopyBuffer) to get Directx11 to do the copy for us. (Which is why this is Dx11 only).
