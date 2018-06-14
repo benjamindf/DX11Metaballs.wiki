@@ -31,14 +31,16 @@ For feedback and support email ----
 Changes to values in the apply section only take effect once the apply button has been pressed.
 * **Maximum Balls** -- Sets the Maximum number of metaballs taken into account. Try and keep this value as close to your maximum value as possible as it will effect performance.
 * **Max Output Verts** -- Sets the maximum size of the produced Mesh's vertex buffer. If You see 'holes' in the output mesh, you probably need to increase this value. \\\HOLES EXAMPLE IMAGE\\\
+* **Max Output Indices** -- Sets the maximum size of the produce Mesh's index buffer. This should probably be around 3 times the size of **Max Output Verts**, though you can get away with less if the metaballs are densely packed.
 * **Grid Hash Table Buckets** -- The algorithm uses a spatial hash Buffer to store any Voxels that might be part of the output mesh. This determines the number of buckets in that buffer. This values should be around an order of magnitude (x10) larger than the maximum number of metaballs. However for particularly detailed meshes (small cell size) it may need to be increased.
 * **Grid Hash Table Elements Per Bucket** -- Used for handling collision in the spatial hash buffer. You Probably won't need to alter this value.
 * **Ball Hash Table Buckets** -- Similar to **Grid Hash Table Buckets** but for storing balls that may contribute to an area of the output mesh. This should be at least as large as Grid Hash Table Buckets, larger if many balls are close together.
 
 
 # How does this work anyway?
-DX11Metaballs uses a modified version of the Parrallel Marching Blocks algorithm, which itself is a form of the Marching Cubes algorithm suited for GPUs.
-* The algorithm splits 3D space into an infinite Grid of 3D 'buckets', which are just cubes lined up next to each other.
-* We take all the buckets with at least one overlapping metaball, and remove any that don't overlap the output surface (isosurface in Marching cubes parlance).
-* The remaining cuboid buckets are split into cells (3x7x7 per bucket) which we apply Marching Cubes to. This produces two ComputeBuffers for unity, one containing the mesh attributes (Position and Normals), and another buffer with indexes into the first.
-* But to actually use these ComputeBuffers we need to give them to a unity Mesh as verts, normals and indices. Doing this via unitys built in process is too slow so we use the included DLL (NativeCopyBuffer) to get Directx11 to do the copy for us. (Which is why this is Dx11 only).
+**DX11Metaballs** uses a modified version of the **Parrallel Marching Blocks** algorithm, which itself is a form of the [Marching Cubes](https://en.wikipedia.org/wiki/Marching_cubes) algorithm suited for GPUs.
+* Space is split into an infinite 3D grid of cuboids or 'buckets'.
+* We take all the buckets which overlap with at least one metaball, and remove any which won't overlap the output surface (isosurface in Marching cubes parlance).
+* The remaining buckets are split up into cells (3x7x7 per bucket) which we apply Marching Cubes to. This produces two ComputeBuffers, one containing the mesh attributes (Position and Normals), and another buffer with indexes into the first.
+* To draw the surface though, we need to copy this data into a Unity **Mesh**.  We use the included DLL (NativeCopyBuffer) to get Directx11 to do the copy for us. (Which is why this is Dx11 only).
+* Now we can call DrawMeshInstancedIndirect in Unity to draw the mesh. Hooray.
