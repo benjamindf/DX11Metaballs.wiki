@@ -14,10 +14,11 @@ For feedback and support email ----
 
 ![metaballsui](https://user-images.githubusercontent.com/40238752/41426551-e21494ba-6ffb-11e8-8feb-d53f76d1c0ab.PNG)
 
-The UI for the **MetaballController** is split into 3 sections
-* **Source** - Choose between Child Metaballs (selects all **Metaball** which are children of the **MetaballController**) and Referencing a **ParticleSystem**.
-* **Generator** - Several options for choosing how the Metaball surface is produced. More Information in the **Generator options** section below.
-* **Renderer** - Choose a material for the metaball Surface.
+* IsoValue -- This option alters the isoValue of the generated mesh. You can think of it as the 'blobbiness' value. A smaller value produces a more rigid surface where the individual Metaballs can be made out. Larger values lead to a surface where the balls will appear to 'stretch' to coalesce with each other.
+* Cell Size -- This option determines the Cell Size used for the generated mesh. A smaller cellSize leads to a more detailed mesh, but is more GPU-intensive (time and memory). A good starting cellSize is (x,y,z) values of 1/3 the average ball radius.
+* Source Type -- This option determine the source of Metaball data. 'Child Metaballs' selects all **Metaball** components that are children of the **MetaballController**. 'Particle System' extracts the particle data from a selected **ParticleSystem**.
+* Regen Schedule -- This option determines how often the Mesh is regenerated. Select 'Every Frame' if the metaball source with change every frame. Choose 'Every Frame If Fixed Update' if the metaball's are transformed by physics or only updated in FixedUpdate() callbacks. 
+
 
 ## Generator Options
 * Blobbiness - Controls the isoValue of the generated surface. Smaller values produce surfaces that retain the features of individual metaballs. Large values produce surfaces where the balls have coalesced.
