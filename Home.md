@@ -2,7 +2,7 @@ Thanks for choosing DX11Metaballs.
 
 The **only** supported render API is **DirectX 11**(for now.)
 
-For feedback and support email ----
+For feedback and support email dx11metaballs@gmail.com
 
 # QuickStart
 
