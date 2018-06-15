@@ -4,6 +4,8 @@ The **only** supported render API is **DirectX 11**(for now.)
 
 For feedback and support email dx11metaballs@gmail.com
 
+The latest documentation can be found [here](https://github.com/benjamindf/DX11Metaballs/wiki)
+
 # QuickStart
 
 1. Add a new **MetaballController** from the **DX11Metaballs/Prefabs** Directory
