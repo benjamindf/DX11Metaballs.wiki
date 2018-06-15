@@ -12,7 +12,7 @@ For feedback and support email ----
 
 # Using the UI
 
-![metaballsui](https://user-images.githubusercontent.com/40238752/41426551-e21494ba-6ffb-11e8-8feb-d53f76d1c0ab.PNG)
+![metaballsui](https://user-images.githubusercontent.com/40238752/41460059-5053d3a0-7083-11e8-9ef4-7ae0b96910ff.PNG)
 
 ### Basic
 
@@ -25,6 +25,9 @@ For feedback and support email ----
 * **Regen Schedule** -- This option determines how often the Mesh is regenerated. Select _'Every Frame'_ if the metaball source data changes every frame. Choose _'Every Frame If Fixed Update'_ if the metaballs are transformed by physics or only updated in **FixedUpdate()** callbacks. 
 
 * **Material** -- Sets the Material applied to the produced mesh.
+
+* **Cast Shadows** -- Check to enable shadow casting
+* **Receive Shadows** -- Check to enable receiving shadows.
 
 ### Advanced
 
